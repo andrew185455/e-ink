@@ -28,6 +28,10 @@ blueprint:
 mode: single
 max_exceeded: silent
 
+trigger_variables:
+  base_topic: !input z2m_base_topic
+  dev_name: !input device_name
+
 variables:
   base_topic: !input z2m_base_topic
   dev_name: !input device_name
