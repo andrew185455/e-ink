@@ -162,7 +162,7 @@ conditions:
     after: !input active_from
     before: !input active_until
   - condition: template
-    value_template: "{{ states(primary_ent) not in ['unknown', 'unavailable', 'none', ''] }}"
+    value_template: "{{ states(t1_ent) not in ['unknown', 'unavailable', 'none', ''] }}"
   - condition: template
     value_template: "{{ is_state(pres_ent, 'on') if pres_ent else true }}"
   - condition: template
