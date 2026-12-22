@@ -110,7 +110,18 @@ blueprint:
       default: false
       selector:
         boolean:
-
+    active_from:
+      name: Active From
+      description: Updates are allowed starting at this time.
+      default: "10:00:00"
+      selector:
+        time:
+   active_until:
+      name: Active Until
+      description: Updates stop at this time (00:00:00 means midnight).
+      default: "00:00:00"
+      selector:
+        time:
 mode: single
 max_exceeded: silent
 
@@ -147,6 +158,11 @@ triggers:
     id: ha_start
 
 conditions:
+  - condition: time
+    after: !input active_from
+    before: !input active_until
+  - condition: template
+    value_template: "{{ states(primary_ent) not in ['unknown', 'unavailable', 'none', ''] }}"
   - condition: template
     value_template: "{{ is_state(pres_ent, 'on') if pres_ent else true }}"
   - condition: template
