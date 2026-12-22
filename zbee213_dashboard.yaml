@@ -116,7 +116,7 @@ blueprint:
       default: "10:00:00"
       selector:
         time:
-   active_until:
+    active_until:
       name: Active Until
       description: Updates stop at this time (00:00:00 means midnight).
       default: "00:00:00"
